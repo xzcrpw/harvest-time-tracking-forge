@@ -1,0 +1,70 @@
+# Forge port of the Connect app "Harvester Real-Time Tracking" (key com.strategery.jira-harvest).
+# Original: https://github.com/takethelead/jira-harvester-plugin (MIT), descriptor src/atlassian-connect.json.
+modules:
+  jira:issueContext:
+    - key: strategery-jira-harvest-issue-panel
+      title: Harvest Time Tracking
+      label: Harvest
+      render: native
+      resource: panel
+      resolver:
+        function: resolver
+  function:
+    - key: resolver
+      handler: index.handler
+      providers:
+        auth:
+          - harvest
+resources:
+  - key: panel
+    path: src/frontend/index.jsx
+providers:
+  auth:
+    - key: harvest
+      name: Harvest
+      type: oauth2
+      clientId: HARVEST_OAUTH_CLIENT_ID
+      scopes: []
+      bearerMethod: authorization-header
+      remotes:
+        - harvest-id
+        - harvest-api
+      actions:
+        authorization:
+          remote: harvest-id
+          path: /oauth2/authorize
+        exchange:
+          remote: harvest-id
+          path: /api/v2/oauth2/token
+        refreshToken:
+          remote: harvest-id
+          path: /api/v2/oauth2/token
+        retrieveProfile:
+          remote: harvest-id
+          path: /api/v2/accounts
+          resolvers:
+            id: user.id
+            displayName: user.email
+remotes:
+  - key: harvest-id
+    baseUrl: https://id.getharvest.com
+  - key: harvest-api
+    baseUrl: https://api.harvestapp.com
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: https://id.getharvest.com
+          inScopeEUD: true
+        - address: https://api.harvestapp.com
+          inScopeEUD: true
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs22.x
+  connect:
+    key: com.strategery.jira-harvest

@@ -1,0 +1,15 @@
+{
+  "name": "harvest-time-tracking-forge",
+  "version": "2.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Harvest time tracking panel for Jira issues, migrated from Atlassian Connect to Forge",
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/kvs": "^1.0.0",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  }
+}
